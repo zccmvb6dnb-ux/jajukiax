@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<title>RTR Monitor – menu bar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#0a64d6;text-decoration:none}a:hover{color:#084fa8}
+</style>
+</helmet>
+<div style="width: 560px; height: 800px; box-sizing: border-box; background: #c9d3dd; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif; color: #1d1d1f; position: relative; overflow: hidden">
+  <div style="height: 26px; background: rgba(246,246,248,0.92); display: flex; align-items: center; justify-content: flex-end; gap: 16px; padding: 0 14px; font-size: 13px; border-bottom: 1px solid rgba(0,0,0,0.08)">
+    <span style="color: #3a3a3c">Wi‑Fi</span>
+    <button onClick="{{toggle}}" aria-label="RTR Monitor – {{stateLabel}}" title="Klikni pre ukážku stavu online / nedostupný" style="all: unset; cursor: pointer; position: relative; display: flex; align-items: center; background: rgba(0,0,0,0.12); border-radius: 5px; padding: 2px 8px; height: 18px">
+      <svg width="20" height="16" viewBox="0 0 24 20" fill="none" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="11" width="20" height="7" rx="2"></rect><path d="M6 14.5h.01M9.5 14.5h.01M8 7.5a6 6 0 0 1 8 0M5 4.5a10 10 0 0 1 14 0"></path></svg>
+      <span style="position: absolute; right: 4px; bottom: 1px; width: 7px; height: 7px; border-radius: 50%; background: {{statusColor}}; box-shadow: 0 0 0 1.5px rgba(246,246,248,1)"></span>
+    </button>
+    <span style="color: #3a3a3c">št 3. 12.  22:40</span>
+  </div>
+
+  <div style="position: absolute; top: 34px; right: 74px; width: 360px; background: rgba(250,250,252,0.97); border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,0.22), 0 0 0 0.5px rgba(0,0,0,0.18); padding: 14px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <span style="width: 8px; height: 8px; border-radius: 50%; background: {{statusColor}}"></span>
+      <span style="font-size: 13px; font-weight: 600">HG8245W5</span>
+      <span style="font-size: 12px; color: {{statusText}}">192.168.100.1 · {{stateLabel}}</span>
+      <span style="flex: 1"></span>
+      <span style="font-size: 11px; color: #6e6e73">{{ago}}</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <div style="background: #ffffff; border-radius: 9px; padding: 10px 12px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.1)">
+        <div style="font-size: 11px; color: #6e6e73">↓ Download</div>
+        <div style="font-size: 26px; font-weight: 600; color: #0a64d6; font-variant-numeric: tabular-nums; letter-spacing: -0.02em">{{down}} <span style="font-size: 13px; font-weight: 500">Mb/s</span></div>
+      </div>
+      <div style="background: #ffffff; border-radius: 9px; padding: 10px 12px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.1)">
+        <div style="font-size: 11px; color: #6e6e73">↑ Upload</div>
+        <div style="font-size: 26px; font-weight: 600; color: #b35c00; font-variant-numeric: tabular-nums; letter-spacing: -0.02em">{{up}} <span style="font-size: 13px; font-weight: 500">Mb/s</span></div>
+      </div>
+    </div>
+
+
+    <div>
+      <div style="font-size: 11px; font-weight: 600; color: #6e6e73; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px">Rozhrania</div>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+        <sc-for list="{{ifaces}}" as="i" hint-placeholder-count="8">
+          <div style="background: #ffffff; border-radius: 7px; padding: 6px 8px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.1)">
+            <div style="display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{i.dot}}"></span>{{i.name}}</div>
+            <div style="font-size: 11px; color: #6e6e73; white-space: nowrap">{{i.info}}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div>
+      <div style="display: flex; align-items: baseline; gap: 6px; margin-bottom: 6px">
+        <span style="font-size: 11px; font-weight: 600; color: #6e6e73; text-transform: uppercase; letter-spacing: 0.04em">Pripojené zariadenia</span>
+        <span style="font-size: 11px; color: #6e6e73">7 · 3 LAN, 4 Wi‑Fi</span>
+        <span style="flex: 1"></span>
+        <a href="Window.dc.html" style="font-size: 11px">Všetky</a>
+      </div>
+      <div style="background: #ffffff; border-radius: 9px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.1); padding: 2px 10px">
+        <sc-for list="{{devices}}" as="d" hint-placeholder-count="7">
+          <div style="display: flex; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid #f0f0f3; font-size: 12px">
+            <span style="width: 6px; height: 6px; border-radius: 50%; background: #1f9d55"></span>
+            <span style="font-weight: 500; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{d.name}}</span>
+            <span style="font-variant-numeric: tabular-nums; color: #3a3a3c; width: 104px">{{d.ip}}</span>
+            <span style="color: #6e6e73; width: 64px; text-align: right">{{d.port}}</span>
+          </div>
+        </sc-for>
+        <div style="font-size: 11px; color: #1f7a45; padding: 5px 0">+ iPad sa pripojil pred 9 min</div>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 8px; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 10px">
+      <a href="Window.dc.html" style="flex: 1; text-align: center; background: #0a64d6; color: #ffffff; border-radius: 7px; padding: 7px 0; font-size: 13px; font-weight: 500">Otvoriť okno</a>
+      <a href="http://192.168.100.1/" title="Otvorí webové rozhranie routra v prehliadači" style="display: flex; align-items: center; gap: 5px; background: #ffffff; color: #1d1d1f; border-radius: 7px; padding: 7px 12px; font-size: 13px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.18)">Admin rozhranie<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1d1d1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+      <a href="#" style="text-align: center; background: #ffffff; color: #1d1d1f; border-radius: 7px; padding: 7px 12px; font-size: 13px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.18)">Ukončiť</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":560,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const d = [], u = [];
+    let a = 38, b = 4;
+    for (let i = 0; i < 60; i++) { a = this.walk(a, 2, 96, 9); b = this.walk(b, 0.3, 14, 1.6); d.push(a); u.push(b); }
+    this.state = { d, u };
+  }
+  walk(v, lo, hi, s) {
+    let n = v + (Math.random() - 0.5) * s * 2;
+    if (Math.random() < 0.04) n = hi * (0.7 + Math.random() * 0.3);
+    return Math.max(lo, Math.min(hi, n));
+  }
+  componentDidMount() {
+    this.t = setInterval(() => {
+      const d = this.state.d.slice(1), u = this.state.u.slice(1);
+      d.push(this.walk(this.state.d[59], 2, 96, 9));
+      u.push(this.walk(this.state.u[59], 0.3, 14, 1.6));
+      this.setState({ d, u });
+    }, 1000);
+  }
+  componentWillUnmount() { clearInterval(this.t); }
+  pts(arr, max) {
+    return arr.map((v, i) => (i / (arr.length - 1) * 320).toFixed(1) + ',' + (68 - v / max * 64).toFixed(1)).join(' ');
+  }
+  fmt(v) { return v.toFixed(1).replace('.', ','); }
+  renderVals() {
+    const { d, u } = this.state;
+    const max = Math.max(10, ...d, ...u) * 1.1;
+    const line = this.pts(d, max);
+    const ok = '#1f9d55', off = '#aeaeb2';
+    const isOff = this.state.offline;
+    return {
+      toggle: () => this.setState({ offline: !isOff }),
+      statusColor: isOff ? '#d70015' : '#1f9d55',
+      statusText: isOff ? '#b4000f' : '#6e6e73',
+      stateLabel: isOff ? 'nedostupný' : 'online',
+      ago: isOff ? 'posledné dáta pred 2 min' : 'pred 1 s',
+      down: this.fmt(d[59]), up: this.fmt(u[59]), max: Math.round(max),
+      downPts: line, downArea: line + ' 320,70 0,70', upPts: this.pts(u, max),
+      devices: [
+        { name: 'MacBook Pro', ip: '192.168.100.10', port: 'LAN1' },
+        { name: 'NAS', ip: '192.168.100.11', port: 'LAN2' },
+        { name: 'Apple TV', ip: '192.168.100.12', port: 'LAN1' },
+        { name: 'iPhone', ip: '192.168.100.13', port: '5 GHz' },
+        { name: 'iPad', ip: '192.168.100.14', port: '5 GHz' },
+        { name: 'Notebook (Windows)', ip: '192.168.100.15', port: '5 GHz' },
+        { name: 'Smart zásuvka', ip: '192.168.100.16', port: '2,4 GHz' }
+      ],
+      ifaces: [
+        { name: 'WAN', dot: ok, info: 'GPON · O5' },
+        { name: 'LAN1', dot: ok, info: '1 Gb/s' },
+        { name: 'LAN2', dot: ok, info: '100 Mb/s' },
+        { name: 'LAN3', dot: off, info: 'bez linky' },
+        { name: 'LAN4', dot: off, info: 'bez linky' },
+        { name: '2,4 GHz', dot: ok, info: '1 klient' },
+        { name: '5 GHz', dot: ok, info: '3 klienti' },
+        { name: 'Optika', dot: ok, info: '−19,8 dBm' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

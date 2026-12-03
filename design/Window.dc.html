@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<title>RTR Monitor – hlavné okno</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#0a64d6;text-decoration:none}a:hover{color:#084fa8}
+td,th{padding:7px 10px;text-align:left;border-bottom:1px solid #ececf0}
+th{font-size:11px;font-weight:600;color:#6e6e73;text-transform:uppercase;letter-spacing:.04em}
+input,select{font:inherit;font-size:13px;padding:6px 8px;border:1px solid #d2d2d7;border-radius:6px;background:#fff;color:#1d1d1f}
+</style>
+</helmet>
+<div style="width: 1160px; height: 780px; box-sizing: border-box; padding: 20px; background: #c9d3dd; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif; color: #1d1d1f; font-size: 13px">
+<div style="height: 740px; background: #f5f5f7; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.25), 0 0 0 0.5px rgba(0,0,0,0.2); display: flex; overflow: hidden">
+
+  <div style="width: 210px; background: #e8e8ed; border-right: 1px solid #d8d8de; padding: 14px 10px; display: flex; flex-direction: column; gap: 2px">
+    <div style="display: flex; gap: 8px; padding: 0 6px 18px">
+      <span style="width: 12px; height: 12px; border-radius: 50%; background: #ff5f57"></span>
+      <span style="width: 12px; height: 12px; border-radius: 50%; background: #febc2e"></span>
+      <span style="width: 12px; height: 12px; border-radius: 50%; background: #28c840"></span>
+    </div>
+    <div style="padding: 0 8px 10px; font-size: 11px; font-weight: 600; color: #6e6e73">ROUTER</div>
+    <sc-for list="{{nav}}" as="n" hint-placeholder-count="5">
+      <button onClick="{{n.pick}}" style="all: unset; cursor: pointer; display: block; padding: 7px 10px; border-radius: 6px; font-size: 13px; background: {{n.bg}}; color: {{n.fg}}; font-weight: {{n.fw}}">{{n.label}}</button>
+    </sc-for>
+    <div style="flex: 1"></div>
+    <div style="padding: 10px; font-size: 11px; color: #6e6e73; line-height: 1.5">HG8245W5 · ONT ID [ID]<br>SW [verzia SW]</div>
+    <div style="padding: 8px 10px 2px; border-top: 1px solid #d8d8de; font-size: 11px; color: #6e6e73; letter-spacing: 0.02em">© 2026 LUKY.EU</div>
+  </div>
+
+  <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+    <div style="height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 22px; border-bottom: 1px solid #e0e0e5; background: #fafafc">
+      <span style="font-size: 15px; font-weight: 600">{{title}}</span>
+      <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #1f7a45; background: #e6f4ec; padding: 2px 9px; border-radius: 99px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #1f9d55"></span>Online · O5</span>
+      <span style="flex: 1"></span>
+      <span style="font-size: 12px; color: #6e6e73">Obnova každých 5 s</span>
+      <a href="http://192.168.100.1/" title="Otvorí webové rozhranie routra v prehliadači" style="display: flex; align-items: center; gap: 6px; background: #ffffff; color: #1d1d1f; border-radius: 7px; padding: 6px 12px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.2)">Admin rozhranie<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1d1d1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+    </div>
+
+    <div style="flex: 1; overflow: auto; padding: 20px 22px; display: flex; flex-direction: column; gap: 16px">
+
+      <sc-if value="{{isPrehlad}}" hint-placeholder-val="{{ true }}">
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+          <div style="background: #fff; border-radius: 10px; padding: 12px 14px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.1)"><div style="font-size: 11px; color: #6e6e73">↓ Download teraz</div><div style="font-size: 28px; font-weight: 600; color: #0a64d6; font-variant-numeric: tabular-nums">{{down}} <span style="font-size: 13px">Mb/s</span></div></div>
+          <div style="background: #fff; border-radius: 10px; padding: 12px 14px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.1)"><div style="font-size: 11px; color: #6e6e73">↑ Upload teraz</div><div style="font-size: 28px; font-weight: 600; color: #b35c00; font-variant-numeric: tabular-nums">{{up}} <span style="font-size: 13px">Mb/s</span></div></div>
+          <div style="background: #fff; border-radius: 10px; padding: 12px 14px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.1)"><div style="font-size: 11px; color: #6e6e73">Špička (2 min)</div><div style="font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums">{{peak}} <span style="font-size: 13px">Mb/s</span></div></div>
+          <div style="background: #fff; border-radius: 10px; padding: 12px 14px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.1)"><div style="font-size: 11px; color: #6e6e73">Pripojené zariadenia</div><div style="font-size: 28px; font-weight: 600">7 <span style="font-size: 13px; color: #6e6e73; font-weight: 400">3 LAN · 4 Wi‑Fi</span></div></div>
+        </div>
+        <div style="background: #fff; border-radius: 10px; padding: 12px 14px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.1)">
+          <div style="display: flex; gap: 16px; font-size: 12px; color: #6e6e73; margin-bottom: 6px"><span style="font-weight: 600; color: #1d1d1f">Prenos cez WAN</span><span style="color: #0a64d6">━ download</span><span style="color: #b35c00">━ upload</span><span style="flex: 1"></span><span>2 min</span><span>max {{max}} Mb/s</span></div>
+          <svg viewBox="0 0 800 170" preserveAspectRatio="none" style="width: 100%; height: 170px; display: block" role="img" aria-label="Graf prenosu za posledné 2 minúty">
+            <line x1="0" y1="42" x2="800" y2="42" stroke="#f0f0f3"></line><line x1="0" y1="85" x2="800" y2="85" stroke="#f0f0f3"></line><line x1="0" y1="128" x2="800" y2="128" stroke="#f0f0f3"></line>
+            <polygon points="{{downArea}}" fill="rgba(10,100,214,0.10)"></polygon>
+            <polyline points="{{downPts}}" fill="none" stroke="#0a64d6" stroke-width="1.8" vector-effect="non-scaling-stroke"></polyline>
+            <polyline points="{{upPts}}" fill="none" stroke="#c46a00" stroke-width="1.8" vector-effect="non-scaling-stroke"></polyline>
+          </svg>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+          <div style="background: #fff; border-radius: 10px; padding: 8px 4px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.1)">
+            <table style="width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums">
+              <thead><tr><th>Rozhranie</th><th>Linka</th><th>↓</th><th>↑</th></tr></thead>
+              <tbody><sc-for list="{{ifaces}}" as="i" hint-placeholder-count="7"><tr><td><span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: {{i.dot}}; margin-right: 7px"></span>{{i.name}}</td><td style="color: #6e6e73">{{i.link}}</td><td>{{i.rx}}</td><td>{{i.tx}}</td></tr></sc-for></tbody>
+            </table>
+          </div>
+          <div style="background: #fff; border-radius: 10px; padding: 12px 14px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.1)">
+            <div style="font-weight: 600; margin-bottom: 8px">Udalosti</div>
+            <sc-for list="{{events}}" as="e" hint-placeholder-count="5"><div style="display: flex; gap: 10px; padding: 6px 0; border-bottom: 1px solid #f0f0f3"><span style="color: #6e6e73; font-variant-numeric: tabular-nums; width: 40px">{{e.t}}</span><span>{{e.text}}</span></div></sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isZariadenia}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; gap: 8px; align-items: center"><input aria-label="Hľadať zariadenie" placeholder="Hľadať názov, IP alebo MAC" style="width: 260px"><span style="color: #6e6e73">7 online · 1 offline · zdroj: DHCP + zoznam LAN zariadení</span></div>
+        <div style="background: #fff; border-radius: 10px; padding: 6px 4px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.1)">
+          <table style="width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums">
+            <thead><tr><th>Zariadenie</th><th>IP adresa</th><th>MAC</th><th>Pripojenie</th><th>Stav</th><th>DHCP lease</th><th>Online</th></tr></thead>
+            <tbody><sc-for list="{{devices}}" as="d" hint-placeholder-count="8"><tr><td style="font-weight: 500">{{d.name}}</td><td>{{d.ip}}</td><td style="font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: #3a3a3c">{{d.mac}}</td><td>{{d.port}}</td><td><span style="font-size: 11px; padding: 1px 8px; border-radius: 99px; background: {{d.sbg}}; color: {{d.sfg}}">{{d.status}}</span></td><td style="color: #6e6e73">{{d.lease}}</td><td style="color: #6e6e73">{{d.since}}</td></tr></sc-for></tbody>
+          </table>
+        </div>
+        <div style="font-size: 12px; color: #6e6e73">Router neposkytuje prenos po jednotlivých zariadeniach, rýchlosť je vidieť po portoch a Wi‑Fi pásmach.</div>
+      </sc-if>
+
+      <sc-if value="{{isRozhrania}}" hint-placeholder-val="{{ false }}">
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+          <sc-for list="{{ifaces}}" as="i" hint-placeholder-count="7">
+            <div style="background: #fff; border-radius: 10px; padding: 12px 14px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: 4px">
+              <div style="display: flex; align-items: center; gap: 7px; font-weight: 600; font-size: 14px"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{i.dot}}"></span>{{i.name}}</div>
+              <div style="color: #6e6e73">{{i.link}}</div>
+              <div style="font-variant-numeric: tabular-nums">↓ {{i.rx}} · ↑ {{i.tx}}</div>
+              <div style="font-size: 12px; color: #6e6e73">{{i.total}}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="background: #fff; border-radius: 10px; padding: 12px 14px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.1); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+          <div><div style="font-size: 11px; color: #6e6e73">WAN pripojenie</div><div style="font-weight: 600">INTERNET · IPoE</div></div>
+          <div><div style="font-size: 11px; color: #6e6e73">Verejná IP</div><div style="font-weight: 600">[z routra]</div></div>
+          <div><div style="font-size: 11px; color: #6e6e73">Brána / DNS</div><div style="font-weight: 600">[z routra]</div></div>
+          <div><div style="font-size: 11px; color: #6e6e73">Pripojené</div><div style="font-weight: 600">4 d 11 h 02 min</div></div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isOptika}}" hint-placeholder-val="{{ false }}">
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+          <div style="background: #fff; border-radius: 10px; padding: 14px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.1)"><div style="font-size: 11px; color: #6e6e73">Prijímaný výkon (Rx)</div><div style="font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums">−19,8 <span style="font-size: 13px">dBm</span></div><div style="height: 6px; background: #ececf0; border-radius: 3px; margin: 8px 0 4px"><div style="width: 62%; height: 6px; background: #1f9d55; border-radius: 3px"></div></div><div style="font-size: 11px; color: #6e6e73">V norme (−8 až −27 dBm)</div></div>
+          <div style="background: #fff; border-radius: 10px; padding: 14px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.1)"><div style="font-size: 11px; color: #6e6e73">Vysielaný výkon (Tx)</div><div style="font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums">2,3 <span style="font-size: 13px">dBm</span></div><div style="font-size: 11px; color: #6e6e73; margin-top: 8px">Teplota 46 °C · 3,3 V · bias 12 mA</div></div>
+          <div style="background: #fff; border-radius: 10px; padding: 14px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.1)"><div style="font-size: 11px; color: #6e6e73">Registrácia ONT</div><div style="font-size: 28px; font-weight: 600">O5</div><div style="font-size: 11px; color: #6e6e73; margin-top: 8px">Operation state · ONT ID [ID]</div></div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+          <div style="background: #fff; border-radius: 10px; padding: 14px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: 10px">
+            <div style="font-weight: 600">Záťaž routra</div>
+            <div><div style="display: flex; justify-content: space-between"><span>CPU</span><span>14 %</span></div><div style="height: 6px; background: #ececf0; border-radius: 3px; margin-top: 4px"><div style="width: 14%; height: 6px; background: #0a64d6; border-radius: 3px"></div></div></div>
+            <div><div style="display: flex; justify-content: space-between"><span>Pamäť</span><span>69 %</span></div><div style="height: 6px; background: #ececf0; border-radius: 3px; margin-top: 4px"><div style="width: 69%; height: 6px; background: #0a64d6; border-radius: 3px"></div></div></div>
+          </div>
+          <div style="background: #fff; border-radius: 10px; padding: 14px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.1); display: grid; grid-template-columns: max-content 1fr; gap: 5px 16px">
+            <span style="color: #6e6e73">Model</span><span>EchoLife HG8245W5 GPON</span>
+            <span style="color: #6e6e73">Hardvér</span><span>[verzia HW]</span>
+            <span style="color: #6e6e73">Softvér</span><span>[verzia SW]</span>
+            <span style="color: #6e6e73">Sériové číslo</span><span>XXXXXXXXXXXX</span>
+            <span style="color: #6e6e73">Systémový čas</span><span>3. 12. 2026 22:40</span>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isNastavenia}}" hint-placeholder-val="{{ false }}">
+        <div style="background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.1); display: grid; grid-template-columns: 200px 320px; gap: 12px 16px; align-items: center">
+          <label for="s_host">Adresa routra</label><input id="s_host" value="192.168.100.1">
+          <label for="s_user">Používateľ</label><input id="s_user" placeholder="používateľ">
+          <label for="s_pw">Heslo</label><input id="s_pw" type="password" placeholder="heslo" aria-describedby="s_pwn">
+          <span></span><span id="s_pwn" style="font-size: 12px; color: #6e6e73">Uložené v Kľúčenke macOS, nikam sa neodosiela.</span>
+          <label for="s_int">Interval obnovy</label><select id="s_int"><option>2 s</option><option selected>5 s</option><option>10 s</option><option>30 s</option></select>
+          <label for="s_bar">V lište zobraziť</label><select id="s_bar"><option selected>Ikona so stavovou bodkou</option><option>Ikona + ↓ rýchlosť</option><option>Ikona + ↓ a ↑ rýchlosť</option></select>
+          <label for="s_login">Spustiť po prihlásení</label><input id="s_login" type="checkbox" checked style="width: 18px; height: 18px">
+        </div>
+        <div style="background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: 10px">
+          <div style="font-weight: 600">Upozornenia</div>
+          <label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" checked>Nové zariadenie v sieti</label>
+          <label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" checked>Výpadok WAN / optiky</label>
+          <label style="display: flex; gap: 8px; align-items: center"><input type="checkbox">Slabý optický signál (pod −27 dBm)</label>
+          <label style="display: flex; gap: 8px; align-items: center"><input type="checkbox">Port LAN zmenil rýchlosť linky</label>
+        </div>
+      </sc-if>
+
+    </div>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1160,"height":780}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const d = [], u = [];
+    let a = 38, b = 4;
+    for (let i = 0; i < 120; i++) { a = this.walk(a, 2, 96, 8); b = this.walk(b, 0.3, 14, 1.4); d.push(a); u.push(b); }
+    this.state = { d, u, tab: 'prehlad' };
+  }
+  walk(v, lo, hi, s) {
+    let n = v + (Math.random() - 0.5) * s * 2;
+    if (Math.random() < 0.03) n = hi * (0.7 + Math.random() * 0.3);
+    return Math.max(lo, Math.min(hi, n));
+  }
+  componentDidMount() {
+    this.t = setInterval(() => {
+      const d = this.state.d.slice(1), u = this.state.u.slice(1);
+      d.push(this.walk(this.state.d[119], 2, 96, 8));
+      u.push(this.walk(this.state.u[119], 0.3, 14, 1.4));
+      this.setState({ d, u });
+    }, 1000);
+  }
+  componentWillUnmount() { clearInterval(this.t); }
+  pts(arr, max) { return arr.map((v, i) => (i / (arr.length - 1) * 800).toFixed(1) + ',' + (168 - v / max * 160).toFixed(1)).join(' '); }
+  f(v) { return v.toFixed(1).replace('.', ','); }
+  renderVals() {
+    const { d, u, tab } = this.state;
+    const max = Math.max(10, ...d, ...u) * 1.1;
+    const line = this.pts(d, max);
+    const D = d[119], U = u[119];
+    const ok = '#1f9d55', off = '#aeaeb2';
+    const tabs = [['prehlad', 'Prehľad'], ['zariadenia', 'Zariadenia'], ['rozhrania', 'Rozhrania'], ['optika', 'Optika a systém'], ['nastavenia', 'Nastavenia']];
+    const titles = { prehlad: 'Prehľad', zariadenia: 'Pripojené zariadenia', rozhrania: 'Rozhrania', optika: 'Optika a systém', nastavenia: 'Nastavenia' };
+    const mb = (v) => this.f(v) + ' Mb/s';
+    const on = { sbg: '#e6f4ec', sfg: '#1f7a45', status: 'online' };
+    const offs = { sbg: '#f0f0f3', sfg: '#6e6e73', status: 'offline' };
+    return {
+      title: titles[tab],
+      isPrehlad: tab === 'prehlad', isZariadenia: tab === 'zariadenia', isRozhrania: tab === 'rozhrania', isOptika: tab === 'optika', isNastavenia: tab === 'nastavenia',
+      nav: tabs.map(([id, label]) => ({ label, bg: tab === id ? '#d4d4dc' : 'transparent', fg: '#1d1d1f', fw: tab === id ? '600' : '400', pick: () => this.setState({ tab: id }) })),
+      down: this.f(D), up: this.f(U), peak: Math.round(Math.max(...d)), max: Math.round(max),
+      downPts: line, downArea: line + ' 800,170 0,170', upPts: this.pts(u, max),
+      ifaces: [
+        { name: 'WAN (GPON)', dot: ok, link: 'O5 · INTERNET', rx: mb(D), tx: mb(U), total: 'od spustenia 18,4 GB' },
+        { name: 'LAN1', dot: ok, link: '1000 Mb/s · Full', rx: mb(D * 0.62), tx: mb(U * 0.55), total: 'od spustenia 11,2 GB' },
+        { name: 'LAN2', dot: ok, link: '100 Mb/s · Full', rx: mb(D * 0.05), tx: mb(U * 0.1), total: 'od spustenia 0,9 GB' },
+        { name: 'LAN3', dot: off, link: 'bez linky', rx: '–', tx: '–', total: '–' },
+        { name: 'LAN4', dot: off, link: 'bez linky', rx: '–', tx: '–', total: '–' },
+        { name: 'Wi‑Fi 2,4 GHz', dot: ok, link: '1 klient', rx: mb(D * 0.03), tx: mb(U * 0.05), total: 'od spustenia 0,4 GB' },
+        { name: 'Wi‑Fi 5 GHz', dot: ok, link: '3 klienti', rx: mb(D * 0.3), tx: mb(U * 0.3), total: 'od spustenia 5,9 GB' }
+      ],
+      events: [
+        { t: '22:31', text: 'Nové zariadenie: iPad (192.168.100.14, 5 GHz)' },
+        { t: '21:58', text: 'LAN2: linka 100 Mb/s (predtým bez linky)' },
+        { t: '19:12', text: 'Tlačiareň odpojená' },
+        { t: '18:40', text: 'Optický signál −19,8 dBm, stabilný' },
+        { t: '08:03', text: 'RTR Monitor spustený, prihlásenie OK' }
+      ],
+      devices: [
+        Object.assign({ name: 'MacBook Pro', ip: '192.168.100.10', mac: '02:00:00:00:00:01', port: 'LAN1', lease: '23 h 41 min', since: '4 d' }, on),
+        Object.assign({ name: 'NAS', ip: '192.168.100.11', mac: '02:00:00:00:00:02', port: 'LAN2', lease: 'statická', since: '12 d' }, on),
+        Object.assign({ name: 'Apple TV', ip: '192.168.100.12', mac: '02:00:00:00:00:03', port: 'LAN1 (switch)', lease: '18 h 05 min', since: '2 d' }, on),
+        Object.assign({ name: 'iPhone', ip: '192.168.100.13', mac: '02:00:00:00:00:04', port: 'Wi‑Fi 5 GHz', lease: '22 h 10 min', since: '6 h' }, on),
+        Object.assign({ name: 'iPad', ip: '192.168.100.14', mac: '02:00:00:00:00:05', port: 'Wi‑Fi 5 GHz', lease: '23 h 51 min', since: '9 min' }, on),
+        Object.assign({ name: 'Notebook (Windows)', ip: '192.168.100.15', mac: '02:00:00:00:00:06', port: 'Wi‑Fi 5 GHz', lease: '20 h 33 min', since: '1 h' }, on),
+        Object.assign({ name: 'Smart zásuvka', ip: '192.168.100.16', mac: '02:00:00:00:00:07', port: 'Wi‑Fi 2,4 GHz', lease: '11 h 47 min', since: '3 d' }, on),
+        Object.assign({ name: 'Tlačiareň', ip: '192.168.100.20', mac: '02:00:00:00:00:08', port: 'Wi‑Fi 2,4 GHz', lease: 'vypršal', since: '–' }, offs)
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

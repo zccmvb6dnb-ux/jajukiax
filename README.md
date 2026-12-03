@@ -2,7 +2,12 @@
 
 Malá apka pre macOS na sledovanie domáceho GPON routra **Huawei EchoLife HG8245W5**: stav pripojenia, rýchlosť, rozhrania a pripojené zariadenia.
 
-> **Stav:** návrh a klikateľný prototyp. Samotná apka zatiaľ nie je vygenerovaná.
+## Stiahnutie
+
+**[⬇ RTR-Monitor.zip](https://github.com/zccmvb6dnb-ux/jajukiax/releases/latest/download/RTR-Monitor.zip)**: hotová apka pre macOS 13 alebo novší (Apple Silicon aj Intel). Inštalácia krok za krokom je v **[INSTALL.md](INSTALL.md)**.
+
+Apku zostavuje GitHub Actions na macOS runneri pri každej zmene v `app/` a zverejní ju v [Releases](https://github.com/zccmvb6dnb-ux/jajukiax/releases).
+
 > Všetky údaje v repozitári sú ukážkové a anonymizované (sériové číslo, verzie firmvéru, ID ONT, MAC adresy a prihlasovacie údaje sú nahradené zástupnými hodnotami).
 
 ## Návrh
@@ -41,9 +46,18 @@ V hlavičke okna je tlačidlo **Admin rozhranie**, v bočnom paneli vľavo dole 
 - Často povolí len jedno prihlásenie admina naraz. Apka a prehliadač sa preto môžu navzájom odhlasovať.
 - Po troch zlých heslách na zhruba minútu zablokuje prihlásenie.
 
-## Technické možnosti (zatiaľ nerozhodnuté)
-- **A) Natívna SwiftUI apka** (MenuBarExtra): najmenšia a najúspornejšia, na zostavenie treba Xcode.
-- **B) Python** (len štandardná knižnica) s lokálnym panelom v prehliadači, spúšťaný cez `.app`: funguje hneď, bez Xcode.
+## Technické riešenie
+Natívna apka v Swifte (SwiftUI + AppKit), bez závislostí tretích strán:
+
+| Súbor | Úloha |
+|---|---|
+| `app/Sources/RouterClient.swift` | prihlásenie do routra a sťahovanie stránok |
+| `app/Sources/RouterData.swift` | čítanie JS dát zo stránok a ich premena na rozhrania, zariadenia, WAN a optiku |
+| `app/Sources/Monitor.swift` | pravidelné čítanie dát, výpočet rýchlosti, udalosti, upozornenia |
+| `app/Sources/AppDelegate.swift` | ikona v lište so stavovou bodkou, popover, hlavné okno |
+| `app/Sources/PopoverView.swift`, `MainWindowView.swift` | obrazovky |
+| `app/Sources/Settings.swift` | nastavenia, heslo v Kľúčenke, formátovanie |
+| `app/build.sh`, `.github/workflows/build.yml` | zostavenie univerzálnej `.app`, ad-hoc podpis, zverejnenie v Releases |
 
 ## Prototyp
 V priečinku [`design/`](design/) sú zdrojové súbory klikateľného prototypu vytvoreného v Claude Design:

@@ -72,6 +72,9 @@ struct OverviewView: View {
                         Text("\(m.onlineDevices.count)").font(.system(size: 28, weight: .semibold))
                         Text(m.deviceSummary).font(.caption).foregroundStyle(.secondary).lineLimit(1)
                     }
+                    if let ip = m.thisMacIP {
+                        Text("Tento Mac: \(ip)").font(.caption).foregroundStyle(Theme.down).monospacedDigit().textSelection(.enabled)
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 12).padding(.vertical, 9)
@@ -206,15 +209,25 @@ struct DevicesView: View {
                 let on = m.snapshot.devices.filter(\.isOnline).count
                 Text("\(on) online · \(m.snapshot.devices.count - on) offline")
                     .foregroundStyle(.secondary)
+                Spacer()
+                if let ip = m.thisMacIP { ThisMacIP(ip: ip) }
             }
             Table(rows) {
                 TableColumn("Zariadenie") { d in
                     VStack(alignment: .leading, spacing: 1) {
-                        Text(d.displayName).fontWeight(.medium)
+                        HStack(spacing: 6) {
+                            Text(d.displayName).fontWeight(.medium)
+                            if d.isThisMac { ThisMacBadge() }
+                        }
                         if let t = d.type, !t.isEmpty { Text(t).font(.caption2).foregroundStyle(.secondary) }
                     }
                 }
-                TableColumn("IP adresa") { d in Text(d.ip).monospacedDigit() }
+                TableColumn("IP adresa") { d in
+                    Text(d.ip).monospacedDigit()
+                        .fontWeight(d.isThisMac ? .semibold : .regular)
+                        .foregroundStyle(d.isThisMac ? Theme.down : .primary)
+                        .textSelection(.enabled)
+                }
                 TableColumn("MAC") { d in Text(d.mac).font(.system(size: 12, design: .monospaced)) }
                 TableColumn("Pripojenie") { d in Text(d.port ?? "–") }
                 TableColumn("Stav") { d in
@@ -231,6 +244,28 @@ struct DevicesView: View {
                 .font(.caption).foregroundStyle(.secondary)
         }
         .padding(20)
+    }
+}
+
+struct ThisMacIP: View {
+    let ip: String
+    @State private var copied = false
+    var body: some View {
+        HStack(spacing: 6) {
+            Image(systemName: "laptopcomputer").foregroundStyle(Theme.down)
+            Text("Tento Mac:").foregroundStyle(.secondary)
+            Text(ip).fontWeight(.semibold).monospacedDigit().textSelection(.enabled)
+            Button {
+                NSPasteboard.general.clearContents()
+                NSPasteboard.general.setString(ip, forType: .string)
+                copied = true
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { copied = false }
+            } label: {
+                Image(systemName: copied ? "checkmark" : "doc.on.doc")
+            }
+            .buttonStyle(.borderless)
+            .help("Skopírovať IP adresu")
+        }
     }
 }
 

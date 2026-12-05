@@ -120,6 +120,7 @@ struct Device: Identifiable {
     var type: String?
     var online: String?
     var sources: Set<String> = []
+    var isThisMac = false
 
     var displayName: String { (name?.isEmpty == false ? name : nil) ?? "Neznáme zariadenie" }
     var isOnline: Bool {

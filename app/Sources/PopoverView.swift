@@ -42,6 +42,19 @@ struct ReachDot: View {
     }
 }
 
+struct ThisMacBadge: View {
+    var body: some View {
+        Label("Tento Mac", systemImage: "laptopcomputer")
+            .font(.system(size: 10, weight: .semibold))
+            .labelStyle(.titleAndIcon)
+            .padding(.horizontal, 6).padding(.vertical, 1)
+            .background(Capsule().fill(Theme.down.opacity(0.15)))
+            .foregroundStyle(Theme.down)
+            .fixedSize()
+            .help("Zariadenie, na ktorom beží RTR Monitor")
+    }
+}
+
 struct SpeedCard: View {
     let title: String
     let bps: Double?
@@ -147,6 +160,16 @@ struct PopoverView: View {
                     .font(.caption)
             }
             VStack(spacing: 0) {
+                if let ip = m.thisMacIP, !m.onlineDevices.contains(where: \.isThisMac) {
+                    HStack(spacing: 8) {
+                        ThisMacBadge()
+                        Spacer(minLength: 6)
+                        Text(ip).font(.system(size: 12, weight: .semibold)).monospacedDigit()
+                            .foregroundStyle(Theme.down).textSelection(.enabled)
+                    }
+                    .padding(.vertical, 5)
+                    Divider()
+                }
                 if m.onlineDevices.isEmpty {
                     Text(m.isConfigured ? "Načítavam…" : "Najprv zadaj prihlásenie v Nastaveniach.")
                         .font(.caption).foregroundStyle(.secondary)
@@ -157,8 +180,11 @@ struct PopoverView: View {
                     HStack(spacing: 8) {
                         StatusDot(ok: true, size: 6)
                         Text(d.displayName).font(.system(size: 12, weight: .medium)).lineLimit(1).truncationMode(.tail)
+                        if d.isThisMac { ThisMacBadge() }
                         Spacer(minLength: 6)
-                        Text(d.ip).font(.system(size: 12)).monospacedDigit().foregroundStyle(.secondary)
+                        Text(d.ip).font(.system(size: 12, weight: d.isThisMac ? .semibold : .regular)).monospacedDigit()
+                            .foregroundStyle(d.isThisMac ? Theme.down : .secondary)
+                            .textSelection(.enabled)
                         Text(d.port ?? "").font(.system(size: 11)).foregroundStyle(.secondary)
                             .frame(width: 70, alignment: .trailing).lineLimit(1)
                     }

@@ -65,6 +65,8 @@ final class Monitor: ObservableObject {
     @Published var selectedTab: Tab = .overview
     @Published var pageStatus: [String: String] = [:]
     @Published private(set) var hasPassword = false
+    /// IP of the Mac this app runs on (as the router sees it, else from the Mac's own interfaces).
+    @Published var thisMacIP: String?
 
     private var password: String?
     private var client: RouterClient?
@@ -179,6 +181,7 @@ final class Monitor: ObservableObject {
     private func process(_ raw: [RawObj], devicesFresh: Bool) {
         let objs = raw.map { JSObj(type: $0.type, page: $0.page, fields: Builder.name(fields: $0.args, type: $0.type, sigs: sigs)) }
         var snap = Builder.build(objs, scalars: scalars)
+        markThisMac(&snap)
         let now = Date()
 
         var totalD = 0.0, totalU = 0.0, haveWan = false, any = false
@@ -219,6 +222,26 @@ final class Monitor: ObservableObject {
         checkOptics(snap.optical)
         snapshot = snap
         lastUpdate = now
+    }
+
+    private func markThisMac(_ snap: inout Snapshot) {
+        let local = LocalHost.addresses()
+        for i in snap.devices.indices {
+            let d = snap.devices[i]
+            if local.macs.contains(d.mac) || local.ips.contains(d.ip) { snap.devices[i].isThisMac = true }
+        }
+        snap.devices.sort { a, b in
+            if a.isThisMac != b.isThisMac { return a.isThisMac }
+            if a.isOnline != b.isOnline { return a.isOnline }
+            return a.ipSortKey.lexicographicallyPrecedes(b.ipSortKey)
+        }
+        if let me = snap.devices.first(where: \.isThisMac) {
+            thisMacIP = me.ip
+        } else {
+            // Not in the router's list (yet): pick our address in the router's subnet, if any.
+            let prefix = settings.host.split(separator: ".").prefix(3).joined(separator: ".") + "."
+            thisMacIP = local.ips.first(where: { $0.hasPrefix(prefix) }) ?? local.ips.sorted().first
+        }
     }
 
     private func diffDevices(_ devices: [Device]) {
